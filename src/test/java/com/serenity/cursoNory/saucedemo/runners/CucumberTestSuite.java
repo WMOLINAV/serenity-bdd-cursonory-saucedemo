@@ -8,9 +8,9 @@ import io.cucumber.junit.CucumberOptions;
 @RunWith(CucumberWithSerenity.class)
 @CucumberOptions(
         features = "src/test/resources/features",
-        glue = "com.serenity.cursoNory.saucedemo.stepdefinitions"
+        glue = "com.serenity.cursoNory.saucedemo.stepdefinitions",
 
-        //tags = "@nuevo"
+       tags = "@nuevo"
 
 
 )

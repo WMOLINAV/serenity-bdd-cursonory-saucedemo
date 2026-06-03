@@ -1,9 +1,12 @@
 package com.serenity.cursoNory.saucedemo.stepdefinitions;
 
+import com.serenity.cursoNory.saucedemo.questions.InventarioVisible;
 import com.serenity.cursoNory.saucedemo.questions.LoginErrorVisible;
 import com.serenity.cursoNory.saucedemo.questions.LoginPageVisible;
 import com.serenity.cursoNory.saucedemo.tasks.AbrirPagina;
+import com.serenity.cursoNory.saucedemo.tasks.IngresarCredencialesDynamicTask;
 import com.serenity.cursoNory.saucedemo.tasks.IngresarCredencialesTask;
+import com.serenity.cursoNory.saucedemo.ui.PaginaInventario;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -13,6 +16,7 @@ import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
 import net.serenitybdd.screenplay.actors.OnStage;
 import net.serenitybdd.screenplay.actors.OnlineCast;
 import io.cucumber.java.Before;
+import org.openqa.selenium.InvalidArgumentException;
 import org.openqa.selenium.WebDriver;
 
 import static org.hamcrest.Matchers.is;
@@ -87,6 +91,32 @@ public class LoginSaucedemoStepDefinitions {
         );
     }
 
+
+    @Given("que el usuario abre la página de Swag Labs")
+    public void abrirPaginaSwagLabs () {
+        OnStage.theActorInTheSpotlight().attemptsTo(
+                AbrirPagina.saucedemo()
+        );
+    }
+
+    @When("el usuario ingresa el usuario {string} y contrasena {string}")
+    public void usuarioIngresaContrasena (String usuario, String password) {
+        OnStage.theActorInTheSpotlight().attemptsTo(
+                IngresarCredencialesDynamicTask.con(usuario,password)
+
+        );
+
+    }
+
+    @Then("el usuario debería visualizar el listado de productos")
+    public void visualizarListaProductos() {
+
+        OnStage.theActorInTheSpotlight().should(
+                seeThat(
+                        InventarioVisible.isDisplayed(),
+                        is(true)
+                )
+        );
 
 
 }
