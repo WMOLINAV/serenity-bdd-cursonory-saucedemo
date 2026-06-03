@@ -118,5 +118,64 @@ public class LoginSaucedemoStepDefinitions {
                 )
         );
 
+    }
+
+    @Given("que el usuario abre la página de Swag Labs2")
+    public void abrirPaginaSwagLabs2 () {
+        OnStage.theActorInTheSpotlight().attemptsTo(
+                AbrirPagina.saucedemo()
+        );
+    }
+
+    @When("el usuario realiza el login con {string} y {string}")
+    public void usuarioRealizaLogin (String usuario, String password) {
+        OnStage.theActorInTheSpotlight().attemptsTo(
+                IngresarCredencialesDynamicTask.con(usuario,password)
+        );
+
+
+    }
+     // versión inicial con if
+    /*
+    @Then("el usuario debería visualizar el {string}")
+    public void validarResultado (String resultado){
+        if (resultado.equals("listado productos")) {
+            OnStage.theActorInTheSpotlight().should(
+                    seeThat(
+                            InventarioVisible.isDisplayed(),
+                            is(true)
+                    )
+            );
+        } else if (resultado.equals("error")) {
+            OnStage.theActorInTheSpotlight().should(
+                    seeThat(
+                            LoginPageVisible.isDisplayed(),
+                            is(true)
+                    )
+            );
+
+        }
+    }*/
+
+
+@Then("el usuario debería visualizar el {string}")
+public void validarResultado (String resultado){
+    switch (resultado) {
+        case "listado productos":
+            OnStage.theActorInTheSpotlight().should(
+                    seeThat(InventarioVisible.isDisplayed(), is(true))
+            );
+            break;
+
+        case "error":
+            OnStage.theActorInTheSpotlight().should(
+                    seeThat(LoginPageVisible.isDisplayed(), is(true))
+            );
+            break;
+
+    }
+}
+
+
 
 }
